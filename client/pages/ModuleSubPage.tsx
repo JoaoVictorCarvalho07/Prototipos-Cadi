@@ -29,6 +29,12 @@ import {
 } from "@/lib/mockData";
 import { GradeHoraria } from "@/components/dashboard/GradeHoraria";
 import { FormNovoAluno } from "@/components/dashboard/FormNovoAluno";
+import { SecretariaProfessores } from "@/components/dashboard/SecretariaProfessores";
+import { SecretariaListaEspera } from "@/components/dashboard/SecretariaListaEspera";
+import { RelatoriosInstitucionais } from "@/components/dashboard/RelatoriosInstitucionais";
+import { RelatoriosFinanceiros } from "@/components/dashboard/RelatoriosFinanceiros";
+import { SecretariaOficinas } from "@/components/dashboard/SecretariaOficinas";
+import { SecretariaColaboradores } from "@/components/dashboard/SecretariaColaboradores";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +42,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 function FormNovaAnotacao() {
   const [paciente, setPaciente] = useState("");
@@ -102,6 +109,7 @@ function FormNovaDoacao() {
 }
 
 function FormDadosContato() {
+  const [lang, setLang] = useState<string>(() => sessionStorage.getItem("cadi.lang") ?? "pt-BR");
   const [email, setEmail] = useState("joao@exemplo.com");
   const [telefone, setTelefone] = useState("(11) 98765-4321");
 
@@ -110,9 +118,28 @@ function FormDadosContato() {
     toast.success("Dados de contato atualizados (protótipo).");
   };
 
+  const handleLangChange = (value: string) => {
+    setLang(value);
+    sessionStorage.setItem("cadi.lang", value);
+    toast.success("Idioma atualizado para esta sessão (protótipo).");
+  };
+
   return (
     <DashboardCard title="Meus Dados" description="Atualize e-mail e telefone">
       <form onSubmit={handleSubmit} className="max-w-md space-y-4">
+        <div className="space-y-2">
+          <Label>Idioma da interface</Label>
+          <Select value={lang} onValueChange={handleLangChange}>
+            <SelectTrigger>
+              <SelectValue placeholder="Selecione" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="pt-BR">Português (Brasil)</SelectItem>
+              <SelectItem value="en-US">English</SelectItem>
+              <SelectItem value="es-ES">Español</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         <div className="space-y-2">
           <Label htmlFor="email">E-mail</Label>
           <Input
@@ -195,12 +222,21 @@ export default function ModuleSubPage({ role, slug, title }: ModuleSubPageProps)
   }
 
   const content = renderContent(role, slug, title);
+
+  const lang = role === "aluno" ? sessionStorage.getItem("cadi.lang") ?? "pt-BR" : "pt-BR";
+  const subtitle =
+    role === "aluno" && lang !== "pt-BR"
+      ? lang === "en-US"
+        ? "Prototype screen – demo data."
+        : "Pantalla de prototipo – datos de demostración."
+      : "Protótipo de tela – dados demonstrativos.";
+
   return (
     <DashboardLayout role={role} title={title}>
       <div className="space-y-8">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-primary">{title}</h2>
-          <p className="text-muted-foreground mt-1">Protótipo de tela – dados demonstrativos.</p>
+          <p className="text-muted-foreground mt-1">{subtitle}</p>
         </div>
         {content}
       </div>
@@ -358,21 +394,11 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
           />
         </DashboardCard>
       );
-    if (slug === "espera")
-      return (
-        <DashboardCard title="Lista de Espera" description="Pré-cadastro e fila de vagas">
-          <TabelaResponsiva
-            columns={[
-              { header: "Posição", accessor: "posicao" },
-              { header: "Nome", accessor: "nome" },
-              { header: "Oficina desejada", accessor: "oficinaDesejada" },
-              { header: "Data inscrição", accessor: "dataInscricao" },
-            ]}
-            data={mockListaEspera}
-          />
-        </DashboardCard>
-      );
-    if (["professores", "oficinas", "documentos"].includes(slug))
+    if (slug === "espera") return <SecretariaListaEspera />;
+    if (slug === "professores") return <SecretariaProfessores />;
+    if (slug === "oficinas") return <SecretariaOficinas />;
+    if (slug === "colaboradores") return <SecretariaColaboradores />;
+    if (["documentos"].includes(slug))
       return (
         <DashboardCard title={title} description="Conteúdo em desenvolvimento.">
           <div className="py-12 text-center text-muted-foreground border-2 border-dashed rounded-lg">Módulo em desenvolvimento</div>
@@ -381,6 +407,7 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
   }
 
   if (role === "gestao") {
+    if (slug === "relatorios") return <RelatoriosInstitucionais />;
     if (slug === "cronograma")
       return (
         <DashboardCard title="Cronograma de Oficinas" description="Itinerário e salas (mock)">
@@ -544,26 +571,7 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
         </div>
       );
 
-    if (slug === "relatorios")
-      return (
-        <DashboardCard title="Relatórios Financeiros" description="Consolidados e demonstrativos (mock)">
-          <div className="space-y-3">
-            {[
-              { nome: "Demonstrativo de Despesas", periodo: "Mai/2025" },
-              { nome: "Histórico de Notas Fiscais", periodo: "Mai/2025" },
-              { nome: "Resumo de Doações", periodo: "Mai/2025" },
-            ].map((r, idx) => (
-              <div key={idx} className="flex items-center justify-between gap-2 p-3 rounded-lg border bg-white">
-                <div className="min-w-0">
-                  <p className="font-semibold text-sm truncate">{r.nome}</p>
-                  <p className="text-xs text-muted-foreground">{r.periodo}</p>
-                </div>
-                <Button variant="outline" size="sm" className="shrink-0">Gerar</Button>
-              </div>
-            ))}
-          </div>
-        </DashboardCard>
-      );
+    if (slug === "relatorios") return <RelatoriosFinanceiros />;
 
     if (slug === "dados")
       return (

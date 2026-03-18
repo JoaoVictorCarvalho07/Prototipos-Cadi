@@ -67,6 +67,7 @@ const menuConfigs: Record<Role, { label: string; icon: any; path: string }[]> = 
     { label: "Cadastro de Alunos", icon: GraduationCap, path: "/dashboard/secretaria/alunos" },
     { label: "Gerenciar Turmas", icon: Users, path: "/dashboard/secretaria/turmas" },
     { label: "Cadastro de Professores", icon: Briefcase, path: "/dashboard/secretaria/professores" },
+    { label: "Colaboradores", icon: User, path: "/dashboard/secretaria/colaboradores" },
     { label: "Oficinas", icon: BookOpen, path: "/dashboard/secretaria/oficinas" },
     { label: "Lista de Espera", icon: History, path: "/dashboard/secretaria/espera" },
     { label: "Documentos", icon: FileText, path: "/dashboard/secretaria/documentos" },

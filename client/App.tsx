@@ -50,6 +50,7 @@ const App = () => (
           <Route path="/dashboard/secretaria/alunos" element={<ModuleSubPage role="secretaria" slug="alunos" title="Cadastro de Alunos" />} />
           <Route path="/dashboard/secretaria/turmas" element={<ModuleSubPage role="secretaria" slug="turmas" title="Gerenciar Turmas" />} />
           <Route path="/dashboard/secretaria/professores" element={<ModuleSubPage role="secretaria" slug="professores" title="Cadastro de Professores" />} />
+          <Route path="/dashboard/secretaria/colaboradores" element={<ModuleSubPage role="secretaria" slug="colaboradores" title="Cadastro de Colaboradores" />} />
           <Route path="/dashboard/secretaria/oficinas" element={<ModuleSubPage role="secretaria" slug="oficinas" title="Oficinas" />} />
           <Route path="/dashboard/secretaria/espera" element={<ModuleSubPage role="secretaria" slug="espera" title="Lista de Espera" />} />
           <Route path="/dashboard/secretaria/documentos" element={<ModuleSubPage role="secretaria" slug="documentos" title="Documentos" />} />

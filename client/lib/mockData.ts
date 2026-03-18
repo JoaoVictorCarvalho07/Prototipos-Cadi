@@ -41,9 +41,69 @@ export const mockTurmasSecretaria = [
   { nome: "Violão Nível 1", oficina: "Música", vagas: 15, ocupadas: 15 },
 ];
 
+export const mockProfessoresSecretaria = [
+  {
+    id: 1,
+    nome: "Maria Oliveira",
+    email: "maria.oliveira@cadi.org.br",
+    telefone: "(11) 98888-1111",
+    area: "Tecnologia",
+    registro: "PROF-001",
+    status: "Ativo",
+    turmas: ["Informática Kids"],
+  },
+  {
+    id: 2,
+    nome: "João Santos",
+    email: "joao.santos@cadi.org.br",
+    telefone: "(11) 97777-2222",
+    area: "Música",
+    registro: "PROF-002",
+    status: "Ativo",
+    turmas: ["Violão Nível 1"],
+  },
+  {
+    id: 3,
+    nome: "Carla Souza",
+    email: "carla.souza@cadi.org.br",
+    telefone: "(11) 96666-3333",
+    area: "Artes",
+    registro: "PROF-003",
+    status: "Inativo",
+    turmas: [],
+  },
+];
+
 export const mockListaEspera = [
-  { posicao: 1, nome: "Fernanda Silva", oficinaDesejada: "Robótica", dataInscricao: "01/06/2025" },
-  { posicao: 2, nome: "Gustavo Mendes", oficinaDesejada: "Violão Nível 1", dataInscricao: "03/06/2025" },
+  { posicao: 1, nome: "Fernanda Silva", oficinaDesejada: "Robótica", dataInscricao: "01/06/2025", status: "Aguardando contato" },
+  { posicao: 2, nome: "Gustavo Mendes", oficinaDesejada: "Violão Nível 1", dataInscricao: "03/06/2025", status: "Em análise" },
+  { posicao: 3, nome: "Helena Costa", oficinaDesejada: "Informática Kids", dataInscricao: "05/06/2025", status: "Documentos pendentes" },
+];
+
+export const mockRelatoriosInstitucionais = [
+  { id: "RI-2025-05-FREQ", nome: "Frequência Global", periodo: "Mai/2025", tipo: "Frequência", geradoEm: "01/06/2025" },
+  { id: "RI-2025-05-OFI", nome: "Cronograma de Oficinas", periodo: "Mai/2025", tipo: "Oficinas", geradoEm: "01/06/2025" },
+  { id: "RI-2025-05-VOL", nome: "Participação de Voluntários", periodo: "Mai/2025", tipo: "Voluntários", geradoEm: "01/06/2025" },
+];
+
+export const mockRelatoriosFinanceiros = [
+  { id: "RF-2025-05-DESP", nome: "Demonstrativo de Despesas", periodo: "Mai/2025", tipo: "Despesas", geradoEm: "02/06/2025" },
+  { id: "RF-2025-05-NF", nome: "Histórico de Notas Fiscais", periodo: "Mai/2025", tipo: "Notas", geradoEm: "02/06/2025" },
+  { id: "RF-2025-05-DOA", nome: "Resumo de Doações", periodo: "Mai/2025", tipo: "Doações", geradoEm: "02/06/2025" },
+];
+
+export const mockOficinasSecretaria = [
+  { id: 1, nome: "Tecnologia", descricao: "Informática, web e robótica", status: "Ativa" },
+  { id: 2, nome: "Música", descricao: "Violão e iniciação musical", status: "Ativa" },
+  { id: 3, nome: "Artes", descricao: "Pintura, desenho e expressão", status: "Ativa" },
+  { id: 4, nome: "Esportes", descricao: "Atividades físicas e socialização", status: "Ativa" },
+];
+
+export const mockColaboradoresSecretaria = [
+  { id: 1, nome: "Mariana Alves", email: "mariana@cadi.org.br", telefone: "(11) 95555-1111", categoria: "Voluntário", status: "Ativo" },
+  { id: 2, nome: "Dr. Paulo Nunes", email: "paulo.nunes@cadi.org.br", telefone: "(11) 95555-2222", categoria: "Psicólogo", status: "Ativo" },
+  { id: 3, nome: "Rita Souza", email: "rita.souza@cadi.org.br", telefone: "(11) 95555-3333", categoria: "Limpeza", status: "Ativo" },
+  { id: 4, nome: "Carlos Lima", email: "carlos.lima@cadi.org.br", telefone: "(11) 95555-4444", categoria: "Administrativo", status: "Em análise" },
 ];
 
 export const mockContasPagar = [
