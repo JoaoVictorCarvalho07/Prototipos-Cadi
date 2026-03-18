@@ -88,14 +88,14 @@ export function SecretariaOficinas() {
 
   const atualizarOficinaTurma = (turmaNome: string, oficinaNome: string) => {
     setTurmas((prev) => prev.map((t) => (t.nome === turmaNome ? { ...t, oficina: oficinaNome } : t)));
-    toast.success("Oficina organizada por turma (RF017, protótipo).");
+    toast.success("Oficina organizada por turma (protótipo).");
   };
 
   return (
     <div className="space-y-6">
       <DashboardCard
         title="Organizar oficinas por turma"
-        description="RF017: associar oficinas a turmas para cronograma e relatórios (protótipo)"
+        description="Associar oficinas a turmas para cronograma e relatórios (protótipo)"
       >
         <div className="flex flex-col sm:flex-row gap-3 sm:items-end sm:justify-between mb-4">
           <div className="space-y-2">

@@ -17,6 +17,7 @@ import {
 import {
   mockAlunosSecretaria,
   mockDocumentosAluno,
+  mockEmissoesDocumentos,
   mockRepositorioInstitucional,
 } from "@/lib/mockData";
 
@@ -34,6 +35,15 @@ type DocumentoInstitucional = {
   titulo: string;
   nomeArquivo: string;
   data: string;
+};
+
+type EmissaoDocumento = {
+  id: number;
+  alunoId: number;
+  aluno: string;
+  tipo: string;
+  data: string;
+  status: string;
 };
 
 function normalize(text: string) {
@@ -82,7 +92,7 @@ export function SecretariaDocumentos() {
       origem: "Secretaria",
     };
     setDocsAluno((prev) => [novo, ...prev]);
-    toast.success("Documento anexado na ficha do aluno (RF021, protótipo).");
+    toast.success("Documento anexado na ficha do aluno (protótipo).");
     setArquivoAluno(null);
   };
 
@@ -149,7 +159,7 @@ export function SecretariaDocumentos() {
       };
       return [novo, ...prev];
     });
-    toast.success("Documento publicado no repositório institucional (RF022, protótipo).");
+    toast.success("Documento publicado no repositório institucional (protótipo).");
     setRepoTitulo("");
     setRepoArq(null);
     setRepoCatNovo("Modelos");
@@ -164,11 +174,47 @@ export function SecretariaDocumentos() {
     toast.success("Documento removido do repositório (protótipo).");
   };
 
+  const [emissoes, setEmissoes] = useState<EmissaoDocumento[]>(
+    mockEmissoesDocumentos as unknown as EmissaoDocumento[],
+  );
+  const [emissaoAlunoId, setEmissaoAlunoId] = useState<number>(alunos[0]?.id ?? 1);
+  const [emissaoTipo, setEmissaoTipo] = useState<string>("Declaração de Matrícula");
+
+  const handleEmitir = () => {
+    const aluno = alunos.find((a) => a.id === emissaoAlunoId);
+    const now = new Date();
+    setEmissoes((prev) => {
+      const nextId = (prev.reduce((m, x) => Math.max(m, x.id), 0) || 0) + 1;
+      return [
+        {
+          id: nextId,
+          alunoId: emissaoAlunoId,
+          aluno: aluno?.nome ?? "Aluno",
+          tipo: emissaoTipo,
+          data: now.toLocaleDateString("pt-BR"),
+          status: "Gerado",
+        },
+        ...prev,
+      ];
+    });
+    toast.success("Documento emitido automaticamente (protótipo).");
+  };
+
+  const handleBaixarEmissao = (e: EmissaoDocumento) => {
+    toast.success(`Download iniciado: ${e.tipo} (${e.aluno}) (protótipo).`);
+  };
+
+  const handleRemoverEmissao = (id: number) => {
+    setEmissoes((prev) => prev.filter((x) => x.id !== id));
+    toast.success("Emissão removida do histórico (protótipo).");
+  };
+
   return (
     <div className="space-y-6">
       <Tabs defaultValue="aluno">
         <TabsList className="w-full sm:w-auto">
           <TabsTrigger value="aluno">Documentos do aluno</TabsTrigger>
+          <TabsTrigger value="emissao">Emissão</TabsTrigger>
           <TabsTrigger value="repo">Repositório institucional</TabsTrigger>
         </TabsList>
 
@@ -248,6 +294,73 @@ export function SecretariaDocumentos() {
                 },
               ]}
               data={docsDoAluno as any[]}
+            />
+          </DashboardCard>
+        </TabsContent>
+
+        <TabsContent value="emissao" className="space-y-6">
+          <DashboardCard
+            title="Emissão de documentos"
+            description="Emissão automática de certificados e declarações (protótipo)"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+              <div className="space-y-2">
+                <Label>Aluno</Label>
+                <Select value={String(emissaoAlunoId)} onValueChange={(v) => setEmissaoAlunoId(Number(v))}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecione" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {alunos.map((a) => (
+                      <SelectItem key={a.id} value={String(a.id)}>
+                        {a.nome}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Tipo</Label>
+                <Select value={emissaoTipo} onValueChange={setEmissaoTipo}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecione" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Declaração de Matrícula">Declaração de Matrícula</SelectItem>
+                    <SelectItem value="Declaração de Frequência">Declaração de Frequência</SelectItem>
+                    <SelectItem value="Certificado">Certificado</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex justify-end">
+                <Button onClick={handleEmitir}>Emitir</Button>
+              </div>
+            </div>
+          </DashboardCard>
+
+          <DashboardCard title="Histórico de emissões" description="Gerados e downloads">
+            <TabelaResponsiva
+              columns={[
+                { header: "Aluno", accessor: "aluno", cell: (r) => <span className="font-semibold">{r.aluno}</span> },
+                { header: "Tipo", accessor: "tipo", cell: (r) => <Badge variant="outline">{r.tipo}</Badge> },
+                { header: "Data", accessor: "data" },
+                { header: "Status", accessor: "status", cell: (r) => <Badge variant="secondary">{r.status}</Badge> },
+                {
+                  header: "",
+                  accessor: "id",
+                  cell: (r) => (
+                    <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
+                      <Button size="sm" variant="outline" onClick={() => handleBaixarEmissao(r as EmissaoDocumento)}>
+                        Baixar
+                      </Button>
+                      <Button size="sm" variant="destructive" onClick={() => handleRemoverEmissao((r as EmissaoDocumento).id)}>
+                        Remover
+                      </Button>
+                    </div>
+                  ),
+                },
+              ]}
+              data={emissoes as any[]}
             />
           </DashboardCard>
         </TabsContent>

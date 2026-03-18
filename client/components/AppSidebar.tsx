@@ -79,6 +79,7 @@ const menuConfigs: Record<Role, { label: string; icon: any; path: string }[]> = 
     { label: "Cronograma Oficinas", icon: Calendar, path: "/dashboard/gestao/cronograma" },
     { label: "Voluntários", icon: Heart, path: "/dashboard/gestao/voluntarios" },
     { label: "Dados Financeiros", icon: Wallet, path: "/dashboard/gestao/financeiro" },
+    { label: "Usuários da Secretaria", icon: Settings, path: "/dashboard/gestao/usuarios" },
   ],
   financeiro: [
     { label: "Início", icon: LayoutDashboard, path: "/dashboard/financeiro" },

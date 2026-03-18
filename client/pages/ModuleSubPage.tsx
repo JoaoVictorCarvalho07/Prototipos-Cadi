@@ -36,6 +36,8 @@ import { RelatoriosFinanceiros } from "@/components/dashboard/RelatoriosFinancei
 import { SecretariaOficinas } from "@/components/dashboard/SecretariaOficinas";
 import { SecretariaColaboradores } from "@/components/dashboard/SecretariaColaboradores";
 import { SecretariaDocumentos } from "@/components/dashboard/SecretariaDocumentos";
+import { SecretariaMatriculas } from "@/components/dashboard/SecretariaMatriculas";
+import { GestaoUsuariosSecretaria } from "@/components/dashboard/GestaoUsuariosSecretaria";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -404,6 +406,7 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
       return (
         <div className="space-y-6">
           <FormNovoAluno />
+          <SecretariaMatriculas />
           <DashboardCard title="Alunos cadastrados" description="Listagem de alunos e responsáveis">
             <TabelaResponsiva
               columns={[
@@ -439,6 +442,7 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
   }
 
   if (role === "gestao") {
+    if (slug === "usuarios") return <GestaoUsuariosSecretaria />;
     if (slug === "relatorios") return <RelatoriosInstitucionais />;
     if (slug === "cronograma")
       return (

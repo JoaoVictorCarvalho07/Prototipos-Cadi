@@ -61,6 +61,7 @@ const App = () => (
           <Route path="/dashboard/gestao/cronograma" element={<ModuleSubPage role="gestao" slug="cronograma" title="Cronograma Oficinas" />} />
           <Route path="/dashboard/gestao/voluntarios" element={<ModuleSubPage role="gestao" slug="voluntarios" title="Voluntários" />} />
           <Route path="/dashboard/gestao/financeiro" element={<ModuleSubPage role="gestao" slug="financeiro" title="Dados Financeiros" />} />
+          <Route path="/dashboard/gestao/usuarios" element={<ModuleSubPage role="gestao" slug="usuarios" title="Usuários da Secretaria" />} />
 
           <Route path="/dashboard/financeiro" element={<DashboardFinanceiro />} />
           <Route path="/dashboard/financeiro/notas" element={<ModuleSubPage role="financeiro" slug="notas" title="Notas Fiscais" />} />

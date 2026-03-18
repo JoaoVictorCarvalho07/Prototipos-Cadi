@@ -117,6 +117,18 @@ export const mockRepositorioInstitucional = [
   { id: 3, categoria: "Calendário", titulo: "Calendário de Oficinas 2025", nomeArquivo: "calendario_oficinas_2025.pdf", data: "20/01/2025" },
 ];
 
+export const mockEmissoesDocumentos = [
+  { id: 1, alunoId: 1, aluno: "Mateus Lima", tipo: "Declaração de Matrícula", data: "02/06/2025", status: "Gerado" },
+  { id: 2, alunoId: 2, aluno: "Bianca Rocha", tipo: "Declaração de Frequência", data: "05/06/2025", status: "Gerado" },
+  { id: 3, alunoId: 1, aluno: "Mateus Lima", tipo: "Certificado", data: "10/06/2025", status: "Gerado" },
+];
+
+export const mockUsuariosSecretaria = [
+  { id: 1, nome: "Ana Secretaria", email: "ana.secretaria@cadi.org.br", status: "Ativo" },
+  { id: 2, nome: "Bruno Secretaria", email: "bruno.secretaria@cadi.org.br", status: "Ativo" },
+  { id: 3, nome: "Carla Secretaria", email: "carla.secretaria@cadi.org.br", status: "Em análise" },
+];
+
 export const mockContasPagar = [
   { descricao: "Energia", vencimento: "15/06/2025", valor: "R$ 2.400,00", status: "Pendente" },
   { descricao: "Material de escritório", vencimento: "20/06/2025", valor: "R$ 850,00", status: "Pendente" },
