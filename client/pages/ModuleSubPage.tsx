@@ -35,6 +35,7 @@ import { RelatoriosInstitucionais } from "@/components/dashboard/RelatoriosInsti
 import { RelatoriosFinanceiros } from "@/components/dashboard/RelatoriosFinanceiros";
 import { SecretariaOficinas } from "@/components/dashboard/SecretariaOficinas";
 import { SecretariaColaboradores } from "@/components/dashboard/SecretariaColaboradores";
+import { SecretariaDocumentos } from "@/components/dashboard/SecretariaDocumentos";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -166,9 +167,22 @@ function FormDadosContato() {
 
 function FormEnvioAtestado() {
   const [obs, setObs] = useState("");
+  const [uploaded, setUploaded] = useState<{ nomeArquivo: string; data: string }[]>(() => {
+    try {
+      const raw = sessionStorage.getItem("cadi.alunoDocs");
+      return raw ? (JSON.parse(raw) as any[]) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+    const fileName = input?.files?.[0]?.name ?? "documento.pdf";
+    const next = [{ nomeArquivo: fileName, data: new Date().toLocaleDateString("pt-BR") }, ...uploaded];
+    setUploaded(next);
+    sessionStorage.setItem("cadi.alunoDocs", JSON.stringify(next));
     toast.success("Documento enviado com sucesso (protótipo).");
     setObs("");
   };
@@ -191,6 +205,29 @@ function FormEnvioAtestado() {
         </div>
         <Button type="submit">Enviar documento</Button>
       </form>
+
+      <div className="mt-6">
+        <p className="text-sm font-semibold">Meus documentos enviados</p>
+        {uploaded.length ? (
+          <div className="space-y-2">
+            {uploaded.slice(0, 5).map((d, idx) => (
+              <div key={idx} className="flex items-center justify-between gap-2 p-3 rounded-lg border bg-white">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold truncate">{d.nomeArquivo}</p>
+                  <p className="text-xs text-muted-foreground">{d.data}</p>
+                </div>
+                <Button size="sm" variant="outline" onClick={() => toast.success(`Download iniciado: ${d.nomeArquivo} (protótipo).`)}>
+                  Baixar
+                </Button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="py-8 text-center text-sm text-muted-foreground border-2 border-dashed rounded-lg">
+            Nenhum documento enviado nesta sessão.
+          </div>
+        )}
+      </div>
     </DashboardCard>
   );
 }
@@ -398,12 +435,7 @@ function renderContent(role: Role, slug: string, title: string): React.ReactNode
     if (slug === "professores") return <SecretariaProfessores />;
     if (slug === "oficinas") return <SecretariaOficinas />;
     if (slug === "colaboradores") return <SecretariaColaboradores />;
-    if (["documentos"].includes(slug))
-      return (
-        <DashboardCard title={title} description="Conteúdo em desenvolvimento.">
-          <div className="py-12 text-center text-muted-foreground border-2 border-dashed rounded-lg">Módulo em desenvolvimento</div>
-        </DashboardCard>
-      );
+    if (slug === "documentos") return <SecretariaDocumentos />;
   }
 
   if (role === "gestao") {

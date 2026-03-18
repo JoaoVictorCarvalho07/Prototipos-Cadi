@@ -106,6 +106,17 @@ export const mockColaboradoresSecretaria = [
   { id: 4, nome: "Carlos Lima", email: "carlos.lima@cadi.org.br", telefone: "(11) 95555-4444", categoria: "Administrativo", status: "Em análise" },
 ];
 
+export const mockDocumentosAluno = [
+  { alunoId: 1, tipo: "Atestado", nomeArquivo: "atestado_10-06-2025.pdf", data: "10/06/2025", origem: "Aluno" },
+  { alunoId: 2, tipo: "Declaração", nomeArquivo: "declaracao_matricula.pdf", data: "02/06/2025", origem: "Secretaria" },
+];
+
+export const mockRepositorioInstitucional = [
+  { id: 1, categoria: "Modelos", titulo: "Modelo de Declaração de Matrícula", nomeArquivo: "modelo_declaracao_matricula.docx", data: "01/05/2025" },
+  { id: 2, categoria: "Políticas", titulo: "Política de Privacidade", nomeArquivo: "politica_privacidade.pdf", data: "15/04/2025" },
+  { id: 3, categoria: "Calendário", titulo: "Calendário de Oficinas 2025", nomeArquivo: "calendario_oficinas_2025.pdf", data: "20/01/2025" },
+];
+
 export const mockContasPagar = [
   { descricao: "Energia", vencimento: "15/06/2025", valor: "R$ 2.400,00", status: "Pendente" },
   { descricao: "Material de escritório", vencimento: "20/06/2025", valor: "R$ 850,00", status: "Pendente" },
